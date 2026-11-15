@@ -1,0 +1,42 @@
+[
+    {
+        "surname": "Иванов",
+        "name": "Александр",
+        "patronymic": "Сергеевич",
+        "age": 17,
+        "specialty": "Программная инженерия",
+        "ege_score": 245
+    },
+    {
+        "surname": "Петрова",
+        "name": "Мария",
+        "patronymic": "Андреевна",
+        "age": 18,
+        "specialty": "Дизайн",
+        "ege_score": 238
+    },
+    {
+        "surname": "Смирнов",
+        "name": "Дмитрий",
+        "patronymic": "Олегович",
+        "age": 17,
+        "specialty": "Информационная безопасность",
+        "ege_score": 251
+    },
+    {
+        "surname": "Кузнецова",
+        "name": "Анна",
+        "patronymic": "Игоревна",
+        "age": 18,
+        "specialty": "Экономика",
+        "ege_score": 229
+    },
+    {
+        "surname": "Соколов",
+        "name": "Максим",
+        "patronymic": "Алексеевич",
+        "age": 17,
+        "specialty": "Прикладная математика",
+        "ege_score": 267
+    }
+]
