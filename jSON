@@ -1,0 +1,39 @@
+import json
+import sqlite3
+conn = sqlite3.connect("dotabase.db")
+cursor = conn.cursor()
+
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS applicants (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        surname TEXT NOT NULL,
+        name TEXT NOT NULL,
+        patronymic TEXT NOT NULL,
+        age INTEGER NOT NULL,
+        specialty TEXT NOT NULL,
+        ege_score INTEGER NOT NULL)  
+""")
+conn.commit()
+with open("applicants.json", "r", encoding="utf-8") as file:
+    applicants = json.load(file)
+
+for applicant in applicants:
+    cursor.execute("""
+    INSERT INTO applicants
+    (surname,name,patronymic,age,specialty,ege_score)
+    VALUES(?,?,?,?,?,?)
+    """,(
+        applicant["surname"],
+        applicant["name"],
+        applicant["patronymic"],
+        applicant["age"],
+        applicant["specialty"],
+        applicant["ege_score"]
+    ))
+    conn.commit()
+cursor.execute("SELECT id, surname, name, patronymic, ege_score")
+
+applicants = cursor.fetchall()
+
+for applicant in applicants:
+    print(f"ID {applicants[1]}, Фамилия: {applicants[2]}, Имя: {applicants[3]}, Отчество: {applicants[4]}, Бал ЕГЭ: {applicants[5]}")
