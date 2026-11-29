@@ -1,0 +1,89 @@
+ScreenManager:
+    LoginScreen:
+        name: 'login'
+
+    RegisterScreen:
+        name: 'register'
+
+    MainMenuScreen:
+        name: 'mainmenu'
+<LoginScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 30
+        spacing: 10
+
+        Label:
+            text: 'Авторизация'
+            size_hint_y: 0.15
+        TextInput:
+            id: login_input
+            hint_text: 'логин'
+            multiline: False
+            size_hint_y: 0.15
+        TextInput:
+            id: password_input
+            hint_text: 'пароль'
+            multiline: False
+            size_hint_y: 0.15
+        Button:
+            text: 'Регистрация'
+            size_hint_y: 0.05
+            on_release: root.manager.current = 'register'
+
+        Button:
+            text: 'Войти'
+            size_hint_y: 0.15
+            on_release: root.login_user()
+
+        Label:
+            id: message
+            text: ''
+            size_hint_y: 0.05
+
+<RegisterScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 30
+        spacing: 10
+
+        Label:
+            text: 'Регистрация'
+            size_hint_y: 0.15
+        TextInput:
+            id: reg_login
+            hint_text: 'логин'
+            multiline: False
+            size_hint_y: 0.15
+        TextInput:
+            id: reg_password
+            hint_text: 'пароль'
+            multiline: False
+            size_hint_y: 0.15
+        Button:
+            text: 'Назад'
+            size_hint_y: 0.05
+            on_release: root.manager.current = 'login'
+
+        Button:
+            text: 'Зарегистрироваться'
+            size_hint_y: 0.15
+            on_release: root.register_user()
+
+        Label:
+            id: reg_message
+            text: ''
+            size_hint_y: 0.05
+<MainMenuScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 30
+        spacing: 10
+
+        Label:
+            text: 'СУПЕР УЛЬТРА ГИПЕР ТЕРА ПЕТА ГЕКТА СВЕРХ СЕКРЕТНАЯ ИНФОРМАЦИЯ!!!!!'
+
+        Button:
+            text: 'Выйти'
+            size_hint_y: 0.1
+            on_release: root.manager.current = 'login'
